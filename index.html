@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkillBridge Seniors India</title>
+
+  <style>
+    :root{
+      --bg:#eef6f2;
+      --panel:#ffffff;
+      --panel2:#f7fbf8;
+      --text:#173126;
+      --muted:#587367;
+      --accent:#2f8f6b;
+      --accent2:#6ad1a5;
+      --accent3:#ffb703;
+      --shadow:0 14px 40px rgba(13,38,29,.12);
+      --shadow2:0 20px 60px rgba(13,38,29,.18);
+      --border:rgba(0,0,0,.07);
+      --ring:rgba(47,143,107,.2);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Segoe UI,Arial,sans-serif;
+      background:radial-gradient(circle at top,#f8fffc 0,#eef6f2 45%,#e4efe8 100%);
+      color:var(--text);
+      transition:.25s ease;
+    }
+
+    body.dark{
+      --bg:#0b1410;
+      --panel:#121c17;
+      --panel2:#0f1a15;
+      --text:#e7f5ee;
+      --muted:#9ab8aa;
+      --accent:#52c78f;
+      --accent2:#1f7a59;
+      --accent3:#ffd166;
+      --shadow:0 14px 40px rgba(0,0,0,.3);
+      --shadow2:0 22px 64px rgba(0,0,0,.4);
+      --border:rgba(255,255,255,.08);
+      --ring:rgba(82,199,143,.18);
+      background:radial-gradient(circle at top,#102019 0,#0b1410 50%,#08100d 100%);
+    }
+
+    .navbar{
+      position:sticky;top:0;z-index:50;
+      display:flex;justify-content:space-between;align-items:center;
+      gap:14px;
+      padding:14px 22px;
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+
+    body.dark .navbar{background:rgba(18,28,23,.76)}
+
+    .logo{font-weight:800;color:var(--accent);font-size:1.4rem;white-space:nowrap}
+
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+    .nav-links button,#themeBtn,.ghost,.action-btn,.chip{
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.25s transform,.25s box-shadow,.25s background,.25s color;
+    }
+
+    .nav-links button{
+      padding:10px 16px;
+      background:transparent;
+      color:var(--text);
+      font-size:.98rem;
+    }
+
+    .nav-links button:hover{
+      background:rgba(47,143,107,.1);
+      transform:translateY(-1px);
+    }
+
+    .nav-links button.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;
+      font-weight:700;
+      box-shadow:0 10px 25px rgba(47,143,107,.25);
+    }
+
+    #themeBtn{
+      padding:10px 14px;
+      background:rgba(47,143,107,.1);
+      color:var(--text);
+      font-size:1rem;
+    }
+
+    .main{
+      max-width:1440px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .page{display:none}
+    .page.active{display:block}
+
+    .hero{
+      min-height:88vh;
+      display:grid;
+      place-items:center;
+      border-radius:34px;
+      padding:46px;
+      background:
+        linear-gradient(135deg,rgba(0,0,0,.48),rgba(47,143,107,.72)),
+        url('https://images.unsplash.com/photo-1551632436-cbf8dd354ca8?w=1600');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      box-shadow:var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 26%),
+        radial-gradient(circle at 80% 80%,rgba(255,183,3,.12),transparent 30%);
+      pointer-events:none;
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      max-width:1000px;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:clamp(2.8rem,7vw,5.6rem);
+      line-height:1.02;
+      margin:0 0 18px;
+      text-shadow:0 10px 24px rgba(0,0,0,.28);
+    }
+
+    .hero p{
+      max-width:880px;
+      margin:0 auto;
+      line-height:1.8;
+      font-size:clamp(1.04rem,2vw,1.28rem);
+      color:rgba(255,255,255,.96);
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .action-btn{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:white;
+      padding:12px 18px;
+      font-weight:700;
+    }
+
+    .ghost{
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.28);
+      color:white;
+      padding:12px 18px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:14px;
+      margin-top:24px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.16);
+      padding:16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(10px);
+    }
+
+    .stat b{
+      display:block;
+      font-size:1.55rem;
+      margin-bottom:4px;
+    }
+
+    .chip-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:18px;
+    }
+
+    .chip{
+      padding:10px 14px;
+      background:rgba(255,255,255,.16);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.16);
+    }
+
+    .hero-cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:16px;
+      margin-top:26px;
+    }
+
+    .mini-person{
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.16);
+      text-align:left;
+    }
+
+    .mini-person b{
+      display:block;
+      margin-bottom:6px;
+      font-size:1.02rem;
+    }
+
+    h2{
+      margin:10px 0 12px;
+      color:var(--accent);
+      font-size:2.2rem;
+    }
+
+    .section-note{
+      color:var(--muted);
+      line-height:1.6;
+      margin:0 0 18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:18px;
+    }
+
+    .card,.feature-card,.testimonial-card,.booking-card{
+      background:var(--panel);
+      padding:22px;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--border);
+    }
+
+    .card h3,.feature-card h3,.testimonial-card h3{
+      margin:0 0 10px;
+      color:var(--accent);
+    }
+
+    .feature-icon{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .testimonial-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      border-radius:18px;
+      margin-bottom:14px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:7px 11px;
+      border-radius:999px;
+      background:rgba(47,143,107,.12);
+      color:var(--accent);
+      font-size:.9rem;
+      font-weight:700;
+      margin-top:10px;
+    }
+
+    input,select,textarea{
+      width:100%;
+      padding:14px 15px;
+      margin:8px 0;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:var(--text);
+      font-size:1rem;
+      outline:none;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      box-shadow:0 0 0 4px var(--ring);
+      border-color:var(--accent);
+    }
+
+    #seatInfo,#bookingStatus,#answer,#feedbackMsg{
+      margin-top:14px;
+      padding:14px;
+      border-radius:14px;
+      background:rgba(47,143,107,.08);
+      color:var(--text);
+      min-height:24px;
+    }
+
+    .rating{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin:6px 0 2px;
+    }
+
+    .rating button{
+      font-size:1.2rem;
+      background:transparent;
+      color:#f0b400;
+      padding:4px;
+      border:none;
+      cursor:pointer;
+    }
+
+    .footer{
+      text-align:center;
+      padding:20px;
+      color:var(--muted);
+    }
+
+    @media (max-width:768px){
+      .navbar{flex-direction:column}
+      .hero{min-height:70vh;padding:24px;border-radius:24px}
+      .hero h1{font-size:2.5rem}
+      .hero p{font-size:1rem}
+      .main{padding:16px}
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">SkillBridge India 🌿</div>
+  <div class="nav-links">
+    <button class="navBtn active" data-page="home">Home</button>
+    <button class="navBtn" data-page="features">Features</button>
+    <button class="navBtn" data-page="activities">Activities</button>
+    <button class="navBtn" data-page="testimonials">Testimonials</button>
+    <button class="navBtn" data-page="booking">Booking</button>
+    <button class="navBtn" data-page="ai">AI</button>
+    <button class="navBtn" data-page="contact">Contact</button>
+  </div>
+  <button id="themeBtn">🌙</button>
+</nav>
+
+<main class="main">
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Welcome to SkillBridge India</h1>
+      <p>
+        A joyful and safe community designed especially for seniors across India.
+        Here, learning never stops, friendships grow daily, and every person feels valued.
+        We focus on mental wellness, physical activity, creativity, and social connection.
+        Our mission is to reduce loneliness and bring purpose back into everyday life.
+        Every activity is designed to be simple, enjoyable, and meaningful.
+        Seniors can learn new skills, revisit hobbies, and stay active with ease.
+      </p>
+
+      <div class="hero-actions">
+        <button class="action-btn" onclick="showPage('booking')">Book Activity</button>
+        <button class="ghost" onclick="showPage('activities')">Explore Activities</button>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip">Live Booking</div>
+        <div class="chip">AI Help</div>
+        <div class="chip">Dark Mode</div>
+        <div class="chip">Mobile Friendly</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="statSeniors">1200+</b><span>Seniors</span></div>
+        <div class="stat"><b>12</b><span>Activities</span></div>
+        <div class="stat"><b>8</b><span>Cities</span></div>
+        <div class="stat"><b id="statBookings">0</b><span>Bookings</span></div>
+      </div>
+
+      <div class="hero-cards" id="homeFaces"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="features">
+  <h2>Features</h2>
+  <p class="section-note">Modern tools built for comfort and simplicity.</p>
+  <div class="grid" id="featuresGrid"></div>
+</section>
+
+<section class="page" id="activities">
+  <h2>Activities (Detailed Guide)</h2>
+  <p class="section-note">Each activity is designed with care for physical health, mental peace, and social happiness.</p>
+  <div class="grid" id="activitiesGrid"></div>
+</section>
+
+<section class="page" id="testimonials">
+  <h2>Senior Feedback</h2>
+  <p class="section-note">Real stories with name, age, location, activity, and how SkillBridge helped them.</p>
+  <div class="grid" id="allTestimonials"></div>
+</section>
+
+<section class="page" id="booking">
+  <h2>Booking</h2>
+  <p class="section-note">Book an activity for yourself or a senior loved one.</p>
+  <div class="booking-card" style="max-width:520px;margin:0 auto;">
+    <label>Select Activity</label>
+    <select id="bookActivity">
+      <option>Yoga</option>
+      <option>Gardening</option>
+      <option>Chess</option>
+      <option>Wellness</option>
+      <option>Storytelling</option>
+      <option>Technology</option>
+    </select>
+    
+    <label>Your Name</label>
+    <input type="text" id="bookName" placeholder="Enter full name">
+    
+    <label>Age</label>
+    <input type="number" id="bookAge" placeholder="Enter age">
+    
+    <label>City</label>
+    <input type="text" id="bookCity" placeholder="Enter city">
+    
+    <label>Date</label>
+    <input type="date" id="bookDate">
+    
+    <button class="action-btn" style="width:100%;margin-top:12px;" onclick="confirmBooking()">Confirm Booking</button>
+    
+    <div id="bookingStatus"></div>
+  </div>
+</section>
+
+<section class="page" id="ai">
+  <h2>AI Assistant</h2>
+  <p class="section-note">Ask any question about activities, booking, or senior wellness.</p>
+  <div style="max-width:520px;margin:0 auto;" class="booking-card">
+    <label>Ask a question</label>
+    <textarea id="aiQuestion" rows="4" placeholder="Type your question here..."></textarea>
+    <button class="action-btn" style="width:100%;margin-top:12px;" onclick="askAI()">Get Answer</button>
+    <div id="answer"></div>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <h2>Contact Us</h2>
+  <p class="section-note">We're here to help. Reach out anytime.</p>
+  <div style="max-width:520px;margin:0 auto;" class="booking-card">
+    <label>Your Name</label>
+    <input type="text" id="contactName" placeholder="Full name">
+    
+    <label>Email</label>
+    <input type="email" id="contactEmail" placeholder="email@example.com">
+    
+    <label>Message</label>
+    <textarea id="contactMessage" rows="5" placeholder="How can we help?"></textarea>
+    
+    <button class="action-btn" style="width:100%;margin-top:12px;" onclick="sendContact()">Send Message</button>
+    <div id="feedbackMsg"></div>
+  </div>
+  
+  <div style="text-align:center;margin-top:22px;color:var(--muted);">
+    <p><b>Phone:</b> +91 98765 43210</p>
+    <p><b>Email:</b> hello@skillbridgeindia.in</p>
+    <p><b>Hours:</b> Mon–Sat, 8AM–7PM IST</p>
+  </div>
+</section>
+
+<div class="footer">SkillBridge India — Built with care for seniors</div>
+
+</main>
+
+<script>
+// Global showPage function (must be outside IIFE)
+window.showPage = function(id) {
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  
+  // Update active nav button
+  document.querySelectorAll('.navBtn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === id);
+  });
+};
+
+(function(){
+
+const pages = document.querySelectorAll('.page');
+
+// Navigation button listeners
+document.querySelectorAll('.navBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showPage(btn.dataset.page);
+  });
+});
+
+// Theme toggle
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+});
+
+// Features
+const features = [
+  ['🌿','Comfortable Design','Easy interface for seniors'],
+  ['🤖','AI Help','Simple question answering'],
+  ['📅','Booking','Instant activity booking'],
+  ['💬','Senior Stories','Real feedback from seniors'],
+  ['🌙','Dark Mode','Gentle night viewing'],
+  ['📱','Mobile Friendly','Works on every screen']
+];
+
+document.getElementById('featuresGrid').innerHTML =
+features.map(f => `<div class="feature-card"><h3>${f[0]} ${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+
+// Activities
+const activities = {
+Yoga:{
+icon:'🧘',
+desc:`Yoga is a gentle practice that connects breathing, body movement, and relaxation.
+It helps seniors improve flexibility, reduce stress, and strengthen joints.
+You start with simple breathing exercises, then slow stretching movements.
+No fast or difficult poses are required; everything is done at a comfortable pace.
+Yoga can be done on a mat or even on a chair for beginners.
+It improves blood circulation and supports heart health.
+Regular practice reduces anxiety and improves sleep quality.
+It also helps in balancing emotions and improving focus.
+Even 15–20 minutes daily can bring noticeable improvement.`,
+impact:'Improves flexibility, calmness, and mental peace.'
+},
+
+Gardening:{
+icon:'🌱',
+desc:`Gardening is a peaceful outdoor activity where seniors grow plants, flowers, and vegetables.
+It brings connection with nature and reduces stress levels naturally.
+Simple tasks like watering, planting seeds, and trimming plants are included.
+It keeps hands active and improves physical movement gently.
+Exposure to sunlight helps increase Vitamin D levels.
+Gardening also improves patience and emotional happiness.
+Watching plants grow gives a sense of achievement and purpose.
+It encourages daily routine and light physical exercise.
+It is one of the best natural therapies for mental wellness.`,
+impact:'Boosts mood, reduces stress, and improves activity.'
+},
+
+Chess:{
+icon:'♟️',
+desc:`Chess is a mind-training game that improves memory, focus, and thinking ability.
+It helps seniors stay mentally active and sharp.
+Players learn planning, strategy, and problem-solving skills.
+Each move requires attention and careful decision-making.
+It improves concentration and slows cognitive decline.
+Chess can be played socially, helping build friendships.
+It also boosts patience and logical thinking.
+No physical strength is needed, making it perfect for all ages.
+Regular play strengthens brain connections over time.`,
+impact:'Improves memory, focus, and brain health.'
+},
+
+Wellness:{
+icon:'🧘‍♂️',
+desc:`Wellness sessions include light exercise, breathing, and relaxation techniques.
+They help improve overall body flexibility and strength.
+Simple stretching reduces stiffness in joints and muscles.
+Breathing exercises calm the mind and reduce anxiety.
+Guided relaxation helps improve sleep patterns.
+These sessions are safe and designed for all fitness levels.
+They support heart health and blood circulation.
+Group wellness builds motivation and social connection.
+Daily practice improves energy and positivity.`,
+impact:'Improves physical health and emotional balance.'
+},
+
+Storytelling:{
+icon:'💬',
+desc:`Storytelling allows seniors to share memories, experiences, and life lessons.
+It helps preserve culture, family history, and wisdom.
+Speaking in a group builds confidence and communication.
+Listeners feel inspired and connected across generations.
+It creates a warm and joyful community atmosphere.`,
+impact:'Builds confidence, memory, and connection.'
+},
+
+Technology:{
+icon:'📱',
+desc:`Technology classes teach simple phone use, video calls, WhatsApp, photos, and apps.
+They reduce fear around digital devices and make daily life easier.
+Seniors can connect with family and friends instantly.
+The lessons are step-by-step and very beginner friendly.
+It increases confidence and independence in the digital world.`,
+impact:'Improves independence and family connection.'
+}
+};
+
+document.getElementById('activitiesGrid').innerHTML =
+Object.entries(activities).map(([n,a]) =>
+`<div class="card"><h3>${a.icon} ${n}</h3><p>${a.desc}</p><p><b>${a.impact}</b></p></div>`
+).join('');
+
+// Testimonials
+const testimonials = [
+  ['Ram Singh',72,'Delhi','Gardening','SkillBridge gave me a peaceful routine, new friends, and a reason to smile again.'],
+  ['Sunita Devi',68,'Mumbai','Chess','I learned strategy, improved my memory, and now I confidently play with my family.'],
+  ['Mohan Kumar',70,'Bengaluru','Technology','I can make video calls on my own, so I stay close to my children abroad.'],
+  ['Ramesh Sharma',75,'Pune','Wellness','The gentle yoga sessions reduced stiffness and helped me feel energetic each morning.'],
+  ['Indira Bai',71,'Chennai','Storytelling','Sharing stories made me feel valued, heard, and deeply connected to younger generations.'],
+  ['Lakshmi Ammal',73,'Hyderabad','Gardening + Yoga','My garden gives me joy and yoga keeps my body flexible, calm, and happy.'],
+  ['Asha Nair',66,'Kochi','Art','Painting helped me express myself and build confidence after years of feeling invisible.'],
+  ['Prakash Mehta',69,'Jaipur','Walking','Group walks helped me stay fit and I now look forward to meeting people every day.']
+];
+
+document.getElementById('allTestimonials').innerHTML =
+testimonials.map(t => `
+  <div class="testimonial-card">
+    <h3>${t[0]}, ${t[1]}</h3>
+    <p><b>Location:</b> ${t[2]}</p>
+    <p><b>Activity:</b> ${t[3]}</p>
+    <p><b>How SkillBridge helped:</b> ${t[4]}</p>
+    <span class="tag">SENIOR STORY</span>
+  </div>
+`).join('');
+
+// Home faces
+const homeFaces = document.getElementById('homeFaces');
+[
+  ['Ram Singh','72','Delhi','Gardening','Purpose and peace'],
+  ['Sunita Devi','68','Mumbai','Chess','Sharper mind'],
+  ['Mohan Kumar','70','Bengaluru','Technology','Closer to family'],
+  ['Indira Bai','71','Chennai','Storytelling','Feeling valued']
+].forEach(p => {
+  homeFaces.innerHTML += `
+    <div class="mini-person">
+      <b>${p[0]}, ${p[1]}</b>
+      <span>${p[2]}</span><br>
+      <span>${p[3]}</span><br>
+      <span>${p[4]}</span>
+    </div>`;
+});
+
+// Booking function (global)
+window.confirmBooking = function() {
+  const activity = document.getElementById('bookActivity').value;
+  const name = document.getElementById('bookName').value.trim();
+  const age = document.getElementById('bookAge').value;
+  const city = document.getElementById('bookCity').value.trim();
+  const date = document.getElementById('bookDate').value;
+  const status = document.getElementById('bookingStatus');
+  
+  if (!name || !age || !city || !date) {
+    status.innerHTML = '⚠️ Please fill all fields.';
+    return;
+  }
+  
+  const bookings = parseInt(localStorage.getItem('sb_bookings') || '0');
+  localStorage.setItem('sb_bookings', String(bookings + 1));
+  document.getElementById('statBookings').textContent = String(bookings + 1) + '+';
+  
+  status.innerHTML = '✅ <b>Booking Confirmed!</b><br>Activity: ' + activity + '<br>Name: ' + name + ', Age: ' + age + '<br>City: ' + city + '<br>Date: ' + date;
+  
+  // Clear form
+  document.getElementById('bookName').value = '';
+  document.getElementById('bookAge').value = '';
+  document.getElementById('bookCity').value = '';
+  document.getElementById('bookDate').value = '';
+};
+
+// AI function (global)
+window.askAI = function() {
+  const question = document.getElementById('aiQuestion').value.trim().toLowerCase();
+  const answer = document.getElementById('answer');
+  
+  if (!question) {
+    answer.innerHTML = '⚠️ Please type a question.';
+    return;
+  }
+  
+  let response = '';
+  
+  if (question.indexOf('yoga') !== -1) {
+    response = 'Yoga is perfect for seniors! It improves flexibility, reduces stress, and can be done 15-20 minutes daily. Start with gentle breathing and chair poses.';
+  } else if (question.indexOf('gardening') !== -1) {
+    response = 'Gardening brings peace and purpose! Start with easy plants like tulsi or mint. Water daily, get sunlight, and watch your plants grow.';
+  } else if (question.indexOf('chess') !== -1) {
+    response = 'Chess improves memory and focus! Play with friends or family for social connection. Even 20 minutes daily keeps your brain sharp.';
+  } else if (question.indexOf('booking') !== -1 || question.indexOf('book') !== -1) {
+    response = 'To book: Go to Booking page, select activity, enter name/age/city/date, and click Confirm. Booking is instant and free!';
+  } else if (question.indexOf('contact') !== -1 || question.indexOf('help') !== -1) {
+    response = 'Contact us at +91 98765 43210 or hello@skillbridgeindia.in. We are available Mon-Sat, 8AM-7PM IST.';
+  } else if (question.indexOf('cost') !== -1 || question.indexOf('price') !== -1 || question.indexOf('free') !== -1) {
+    response = 'All SkillBridge activities are completely FREE for seniors! We are funded to support senior wellness across India.';
+  } else if (question.indexOf('age') !== -1 || question.indexOf('who') !== -1) {
+    response = 'SkillBridge is for seniors 60+ across India. We welcome all genders, languages, and fitness levels.';
+  } else {
+    response = 'Thank you for your question! Please call +91 98765 43210 or email hello@skillbridgeindia.in for personalized help. Our team is here to assist you.';
+  }
+  
+  answer.innerHTML = '<b>AI Answer:</b> ' + response;
+};
+
+// Contact function (global)
+window.sendContact = function() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  const msg = document.getElementById('feedbackMsg');
+  
+  if (!name || !email || !message) {
+    msg.innerHTML = '⚠️ Please fill all fields.';
+    return;
+  }
+  
+  msg.innerHTML = '✅ <b>Message Sent!</b> We will respond within 24 hours.';
+  
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMessage').value = '';
+};
+
+})();
+</script>
+</body>
+  </html>
